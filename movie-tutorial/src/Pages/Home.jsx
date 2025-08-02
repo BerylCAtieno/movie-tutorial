@@ -6,8 +6,11 @@ import ParasitePoster from '../assets/parasite.jpg'
 import GrandBudapestPoster from '../assets/grandBudapest.jpg'
 import WhiplashPoster from '../assets/whiplash.jpg'
 import MovieCard from '../Components/MovieCard'
+import { useState } from 'react'
 
 function Home() {
+
+    const [searchQuery, setSearchQuery] = useState("")
 
     const movies = [
         { id: 1, title: "The fault in our stars", release_date: 2014, url: TFIOSPoster},
@@ -18,8 +21,9 @@ function Home() {
         { id: 6, title: "Whiplash", release_date: 2014, url: WhiplashPoster }
     ]
 
-    function handleSearch(){
-        console.log("handling search")
+    function handleSearch(e){
+        e.preventDefault()
+        alert(searchQuery)
     }
 
 
@@ -29,13 +33,15 @@ function Home() {
             <form onSubmit={handleSearch} className="search-form">
                 <input type="text" 
                 placeholder="Search for movies..." 
-                className='search-input' />
+                className='search-input'
+                value={searchQuery} 
+                onChange={(e) => setSearchQuery(e.target.value)}/>
 
                 <button type='submit' className='search-btn'>Search</button>
             </form>
 
             <div className='movies-grid'>
-                {movies.map(movie => <MovieCard movie={movie} key={movie.id}/>)}
+                {movies.map(movie => movie.title.toLowerCase().startsWith(searchQuery) && <MovieCard movie={movie} key={movie.id}/>)}
             </div>
         </div>
     )
