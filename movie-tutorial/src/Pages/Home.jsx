@@ -18,9 +18,22 @@ function Home() {
         { id: 6, title: "Whiplash", release_date: 2014, url: WhiplashPoster }
     ]
 
+    function handleSearch(){
+        console.log("handling search")
+    }
+
 
     return (
         <div className="home">
+
+            <form onSubmit={handleSearch} className="search-form">
+                <input type="text" 
+                placeholder="Search for movies..." 
+                className='search-input' />
+
+                <button type='submit' className='search-btn'>Search</button>
+            </form>
+
             <div className='movies-grid'>
                 {movies.map(movie => <MovieCard movie={movie} key={movie.id}/>)}
             </div>
